@@ -390,7 +390,16 @@ a:focus-visible,button:focus-visible{outline:3px solid #e8d29f;outline-offset:3p
 .thanks{max-width:620px;margin:110px auto 0;text-align:center}
 .thanks h2{font-size:clamp(40px,5vw,54px);color:#f3ecda;margin-top:2px}
 .thanks p{color:#d2cbb6;margin:16px 0 0}
-.thanks .sig{font-family:'Pinyon Script',cursive;font-size:56px;line-height:1.2;margin-top:18px}
+.thanks .sig{font-family:'Pinyon Script',cursive;font-size:clamp(44px,11vw,60px);line-height:1.2;margin-top:18px;display:flex;flex-direction:column;align-items:center}
+.sig .ink{display:inline-block;padding:.2em .4em .2em .2em;margin:-.2em -.4em -.2em -.2em}
+.sig .swash{width:min(220px,60vw);height:24px;margin-top:-6px;fill:none;stroke:#c9a96b;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:0}
+.js .sig .ink{clip-path:inset(0 100% 0 0)}
+.js .sig .swash{stroke-dashoffset:240}
+.js .thanks.in .sig .ink{animation:write 3s cubic-bezier(.5,.1,.4,1) 1s forwards,shine 9s ease-in-out infinite}
+.js .thanks.in .sig .swash{animation:swash 1.2s ease-out 3.8s forwards}
+@keyframes write{to{clip-path:inset(0 0 0 0)}}
+@keyframes swash{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.js .sig .ink{clip-path:none!important;animation:none!important}.js .sig .swash{stroke-dashoffset:0!important;animation:none!important}}
 .thanks .lat{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,2.6vw,28px);color:#f3ecda;margin-top:30px;line-height:1.3}
 .thanks .tr{font-size:14px;color:#b9b39f;margin-top:6px}
 .thanks .amdg{font-family:'Cormorant Garamond',serif;font-size:22px;color:#e3cf9b;margin-top:22px;font-weight:600}
@@ -421,7 +430,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #e8d29f;outline-offset:3p
     <h2>Minha gratidão</h2>
     <p>A Deus, minha eterna gratidão por ter me sustentado e conduzido até aqui.</p>
     <p>Nos vemos na minha formatura!</p>
-    <p class="sig foil">Dony</p>
+    <p class="sig"><span class="ink foil">Edinei Antonio</span><svg class="swash" viewBox="0 0 220 24" aria-hidden="true"><path d="M6 15 C 50 5, 95 21, 140 13 S 200 6, 214 10"/></svg></p>
     <p class="lat">Non nobis, Domine, non nobis, sed nomini tuo da gloriam.</p>
     <p class="tr">Tudo para a maior glória de Deus.</p>
     <p class="amdg">Ad Majorem Dei Gloriam</p>
