@@ -23,7 +23,8 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-hei
 .foil{background:var(--foil);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s ease-in-out infinite}@keyframes shine{50%{background-position:100% 0}}
 .wave{position:absolute;left:0;width:100%;height:clamp(50px,7vw,110px);display:block;pointer-events:none}.wave.b{bottom:-1px}.wave.t{top:-1px;transform:scaleY(-1)}
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}.js .reveal.in{opacity:1;transform:none}
-html{scroll-behavior:smooth}
+.arrive .sec-title{animation:arrive 1.3s cubic-bezier(.2,.7,.2,1)}
+@keyframes arrive{0%{opacity:.4;transform:translateY(14px) scale(.97);text-shadow:0 0 0 transparent}55%{opacity:1;transform:none;text-shadow:0 0 28px rgba(201,169,107,.55)}100%{text-shadow:0 0 0 transparent}}
 .js .hero .stag>*{opacity:0;transform:translateY(30px);filter:blur(8px);transition:opacity 1.1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1.1s ease}
 .ready .hero .stag>*{opacity:1;transform:none;filter:none}
 .js .hero .stag>:nth-child(2){transition-delay:.15s}.js .hero .stag>:nth-child(3){transition-delay:.35s}.js .hero .stag>:nth-child(4){transition-delay:.5s}.js .hero .stag>:nth-child(5){transition-delay:.65s}.js .hero .stag>:nth-child(6){transition-delay:.8s}
@@ -169,6 +170,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #e8d29f;outline-offset:3p
 .moment .t{display:inline-grid;place-items:center;width:132px;height:132px;border-radius:50%;background:var(--sage);font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:600;color:var(--gold-ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 40%,transparent)}
 .moment h3{font-size:clamp(30px,3.4vw,36px);margin-top:20px}
 .moment p{margin:8px auto 0;color:var(--muted);max-width:22em}
+.price{display:inline-flex;flex-direction:column;align-items:center;margin-top:18px;padding:10px 24px;border-radius:22px;background:var(--sage)}
+.price b{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--gold-ink);line-height:1.1}
+.price small{font-size:13px;color:var(--muted)}
 @media(max-width:640px){.moments{grid-template-columns:minmax(0,1fr);gap:44px}.path{display:none}.moment:nth-child(3){margin-top:0}}
 </style>
 <section class="band" id="programacao">
@@ -180,8 +184,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #e8d29f;outline-offset:3p
     </div>
     <div class="moments reveal">
       <svg class="path" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C150,-10 260,130 380,90 C470,60 540,80 600,110" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 9" stroke-linecap="round"/></svg>
-      <div class="moment"><span class="t">17h</span><h3>Colação de Grau</h3><p>A cerimônia em que recebo, enfim, o grau de nutricionista.</p></div>
-      <div class="moment"><span class="t">22h</span><h3>Baile de Formatura</h3><p>Uma noite de festa para celebrar juntos essa conquista.</p></div>
+      <div class="moment"><span class="t">17h</span><h3>Colação de Grau</h3><p>O momento solene que marca o início de uma nova caminhada profissional.</p><span class="price"><b>Entrada gratuita</b></span></div>
+      <div class="moment"><span class="t">22h</span><h3>Baile de Formatura</h3><p>Uma noite de música, alegria e celebração ao lado de pessoas queridas.</p><span class="price"><b>R$ 20,00</b><small>por pessoa · participação opcional</small></span></div>
     </div>
   </div>
 </section>
@@ -214,41 +218,164 @@ a:focus-visible,button:focus-visible{outline:3px solid #e8d29f;outline-offset:3p
     </article>
     <article class="box tilt reveal">
       <p class="lbl">traje</p>
-      <h3>Gala</h3>
+      <h3>Gala / formal</h3>
       <div class="attire" aria-hidden="true">
         <figure><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M28 32 L10 20 V44 Z"/><path d="M36 32 L54 20 V44 Z"/><rect x="27" y="27" width="10" height="10" rx="3"/></svg>Terno ou smoking</figure>
         <figure><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M26 6 V14 M38 6 V14"/><path d="M26 14 C 24 20, 25 24, 28 27 H 36 C 39 24, 40 20, 38 14"/><path d="M28 27 C 22 40, 18 50, 14 60 H 50 C 46 50, 42 40, 36 27"/></svg>Vestido longo</figure>
       </div>
-      <p>Para a colação e para o baile.</p>
+      <p>Traje de gala ou formal, sempre elegante, para a colação e para o baile.</p>
     </article>
   </div>
   <svg class="wave b" aria-hidden="true"><use href="#wave1"/></svg>
 </section>
 
 <style>
-.album{display:flex;justify-content:center;align-items:flex-start;margin-top:56px;padding:10px 0 20px}
-.pola{margin:0 -18px;width:min(300px,30%);background:#fbf8f0;padding:12px 12px 0;border-radius:4px;box-shadow:0 26px 50px -22px rgba(20,40,28,.55);transform:rotate(var(--r)) translateY(var(--y));transition:transform .5s cubic-bezier(.2,.7,.2,1);position:relative}
-.pola:hover{transform:rotate(0) translateY(-12px) scale(1.04);z-index:5}
-.pola img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
-.pola figcaption{font-family:'Pinyon Script',cursive;font-size:30px;color:#5d4a26;text-align:center;padding:8px 0 12px}
-.pola:nth-child(1){--r:-6deg;--y:24px}.pola:nth-child(2){--r:2deg;--y:0px;z-index:2}.pola:nth-child(3){--r:7deg;--y:30px}
+.lineup{background:var(--green);color:#efe7d2;padding-block:clamp(120px,13vw,180px);overflow:hidden}
+.lineup .wave{fill:var(--paper)}.lineup .eyebrow{color:#e3cf9b}.lineup .sec-sub{color:#c9c2ad}
+.eq{display:flex;justify-content:center;align-items:flex-end;gap:5px;height:34px;margin:0 auto 14px}
+.eq i{width:5px;border-radius:3px;background:var(--foil);height:30%;animation:eq 1.1s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s;animation-duration:.9s}.eq i:nth-child(3){animation-delay:-.6s;animation-duration:1.3s}.eq i:nth-child(4){animation-delay:-.2s;animation-duration:.8s}.eq i:nth-child(5){animation-delay:-.5s;animation-duration:1.2s}.eq i:nth-child(6){animation-delay:-.1s}.eq i:nth-child(7){animation-delay:-.7s;animation-duration:1s}
+@keyframes eq{to{height:100%}}
+.djs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,34px);margin-top:54px}
+.dj{margin:0;text-align:center}
+.dj:nth-child(2){margin-top:46px}
+.dj .ph2{position:relative;aspect-ratio:4/5;border-radius:999px 999px 26px 26px;overflow:hidden;box-shadow:0 34px 60px -28px rgba(0,0,0,.8);transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.dj .ph2::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(201,169,107,.5);background:linear-gradient(to top,rgba(15,39,28,.55),transparent 40%);pointer-events:none}
+.dj img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.dj:hover .ph2{transform:translateY(-10px);box-shadow:0 44px 70px -26px rgba(0,0,0,.85),0 0 40px -10px rgba(201,169,107,.45)}
+.dj:hover img{transform:scale(1.06)}
+.dj figcaption{margin-top:20px;font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,32px);font-weight:600;color:#f3ecda}
+.dj figcaption span{display:block;font-family:'Pinyon Script',cursive;font-weight:400;font-size:26px;color:#e3cf9b;line-height:1}
+@media(max-width:700px){.djs{grid-template-columns:repeat(3,minmax(72%,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 18px 24px;margin-inline:-18px}.dj{scroll-snap-align:center}.dj:nth-child(2){margin-top:0}}
+</style>
+<section class="band lineup" id="lineup" aria-labelledby="lineTitle">
+  <svg class="wave t" aria-hidden="true"><use href="#wave1"/></svg>
+  <div class="dust" id="dust3" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="eyebrow">a trilha da noite</span>
+      <h2 class="sec-title" id="lineTitle">Line-up</h2>
+      <p class="sec-sub">3 de abril, a partir das 22h. Três DJs, uma noite inesquecível.</p>
+    </div>
+    <div class="djs reveal">
+      <figure class="dj"><div class="ph2"><img src="djs/nivizbi.jpg" alt="DJ Nivizbi de camiseta branca e óculos escuros" loading="lazy"></div><figcaption><span>DJ</span>Nivizbi</figcaption></figure>
+      <figure class="dj"><div class="ph2"><img src="djs/gaab-cruz.jpg" alt="DJ Gaab Cruz sorrindo, sentado, de camiseta branca" loading="lazy"></div><figcaption><span>DJ</span>Gaab Cruz</figcaption></figure>
+      <figure class="dj"><div class="ph2"><img src="djs/edu-mayer.jpg" alt="DJ Edu Mayer agachado, de camiseta preta" loading="lazy"></div><figcaption><span>DJ</span>Edu Mayer</figcaption></figure>
+    </div>
+  </div>
+  <svg class="wave b" aria-hidden="true"><use href="#wave2"/></svg>
+</section>
+
+<style>
+.wall{columns:4 230px;column-gap:26px;margin-top:56px}
+.pola{break-inside:avoid;margin:0 0 30px;background:#fbf8f0;padding:10px 10px 0;border-radius:4px;box-shadow:0 22px 44px -22px rgba(20,40,28,.55);transform:rotate(var(--r,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.pola:nth-child(4n+1){--r:-2.2deg}.pola:nth-child(4n+2){--r:1.6deg}.pola:nth-child(4n+3){--r:-1deg}.pola:nth-child(4n){--r:2.4deg}
+.pola:hover{transform:rotate(0) translateY(-8px) scale(1.03);box-shadow:0 34px 60px -24px rgba(20,40,28,.6);position:relative;z-index:2}
+.ph{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:2px;overflow:hidden}
+.ph img{display:block;width:100%;height:auto;transition:transform .8s}
+.pola:hover .ph img{transform:scale(1.04)}
+.pola figcaption{font-family:'Pinyon Script',cursive;font-size:28px;line-height:1.1;color:#5d4a26;text-align:center;padding:8px 0 10px}
+.pola:not(:has(figcaption)){padding-bottom:10px}
+.js .pola.more{display:none}.wall.all .pola.more{display:block;animation:popin .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes popin{from{opacity:0;transform:translateY(24px) rotate(var(--r))}}
+.morebtn{display:flex;justify-content:center;margin-top:16px}
+.morebtn button{min-height:52px;padding:0 30px;border-radius:999px;border:0;background:var(--sage);color:var(--ink);font:500 16px 'Jost',sans-serif;cursor:pointer;box-shadow:var(--shadow);transition:transform .25s}
+.morebtn button:hover{transform:translateY(-2px)}
 .quote{margin:70px auto 0;max-width:28em;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(26px,3.2vw,34px);line-height:1.35}
 .quote span{display:block;font-family:'Pinyon Script',cursive;font-style:normal;font-size:48px;margin-top:8px}
-@media(max-width:700px){.album{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:20px 18px 28px;margin-inline:-18px}.pola{flex:0 0 74%;margin:0;scroll-snap-align:center;--y:0px!important}}
+@media(max-width:560px){.wall{columns:2;column-gap:14px}.pola{margin-bottom:18px;padding:6px 6px 0}.pola figcaption{font-size:22px}}
+.lb{position:fixed;inset:0;z-index:60;display:grid;grid-template-rows:1fr auto;place-items:center;background:rgba(7,18,12,.94);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
+.lb.on{opacity:1;visibility:visible}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;padding:64px 72px 10px;max-width:100%;max-height:100%}
+.lb img{max-width:min(92vw,1100px);max-height:78vh;border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.94);opacity:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.lb.on img.ok{transform:none;opacity:1}
+.lb figcaption{font-family:'Pinyon Script',cursive;font-size:34px;color:#ecd69d;min-height:1em}
+.lb .cnt{color:#b9b39f;font-size:14px;padding-bottom:20px}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#f3ecda;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.lb button:hover{background:rgba(255,255,255,.2)}.lb button svg{width:22px;height:22px}
+.lb .x{top:14px;right:14px}.lb .pv{left:14px;top:50%;margin-top:-26px}.lb .nx{right:14px;top:50%;margin-top:-26px}
+@media(max-width:600px){.lb figure{padding:64px 10px 10px}.lb .pv,.lb .nx{top:auto;bottom:14px;margin:0}.lb .cnt{padding-bottom:84px}}
 </style>
 <section class="band" aria-labelledby="galTitle">
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow">memórias</span>
       <h2 class="sec-title" id="galTitle">O formando</h2>
-      <p class="sec-sub">Anos de estudo, dedicação e muito cuidado com a alimentação das pessoas.</p>
+      <p class="sec-sub">Anos de estudo, amizades e muito cuidado com a alimentação das pessoas. Toque numa foto para ampliar.</p>
     </div>
-    <div class="album reveal">
-      <figure class="pola"><img src="foto-lab.jpg" alt="Dony de jaleco no laboratório de Nutrição, diante de uma mesa com pratos e frutas" loading="lazy" style="object-position:50% 22%"><figcaption>a prática</figcaption></figure>
-      <figure class="pola"><img src="foto-jaleco.jpg" alt="Dony sorrindo, de jaleco branco" loading="lazy"><figcaption>o sonho</figcaption></figure>
-      <figure class="pola"><img src="foto-terno.jpg" alt="Dony de terno preto e gravata" loading="lazy"><figcaption>a conquista</figcaption></figure>
+    <div class="wall" id="wall">
+      <figure class="pola"><button class="ph" data-i="0" aria-label="Ampliar foto: Dony sorrindo, de jaleco branco"><img src="fotos/g01-p.jpg" width="640" height="960" alt="Dony sorrindo, de jaleco branco" loading="lazy"></button></figure>
+      <figure class="pola"><button class="ph" data-i="1" aria-label="Ampliar foto: Dony de camisa branca num campo de lavandas"><img src="fotos/g02-p.jpg" width="640" height="853" alt="Dony de camisa branca num campo de lavandas" loading="lazy"></button><figcaption>entre lavandas</figcaption></figure>
+      <figure class="pola"><button class="ph" data-i="2" aria-label="Ampliar foto: Dony ao lado do slide da apresentação do seu trabalho de conclusão de curso"><img src="fotos/g03-p.jpg" width="640" height="853" alt="Dony ao lado do slide da apresentação do seu trabalho de conclusão de curso" loading="lazy"></button><figcaption>o dia do TCC</figcaption></figure>
+      <figure class="pola"><button class="ph" data-i="3" aria-label="Ampliar foto: Dony estendendo a caneca da turma de Nutrição"><img src="fotos/g04-p.jpg" width="640" height="960" alt="Dony estendendo a caneca da turma de Nutrição" loading="lazy"></button><figcaption>turma de Nutrição</figcaption></figure>
+      <figure class="pola"><button class="ph" data-i="4" aria-label="Ampliar foto: Dony e uma colega de jaleco numa aula prática de laboratório"><img src="fotos/g05-p.jpg" width="640" height="853" alt="Dony e uma colega de jaleco numa aula prática de laboratório" loading="lazy"></button><figcaption>no laboratório</figcaption></figure>
+      <figure class="pola"><button class="ph" data-i="5" aria-label="Ampliar foto: Dony segurando um bolo recém-saído do forno, com uma colega"><img src="fotos/g06-p.jpg" width="640" height="854" alt="Dony segurando um bolo recém-saído do forno, com uma colega" loading="lazy"></button><figcaption>mão na massa</figcaption></figure>
+      <figure class="pola"><button class="ph" data-i="6" aria-label="Ampliar foto: Dony sorrindo de braços cruzados com a camiseta da turma"><img src="fotos/g07-p.jpg" width="640" height="427" alt="Dony sorrindo de braços cruzados com a camiseta da turma" loading="lazy"></button></figure>
+      <figure class="pola"><button class="ph" data-i="7" aria-label="Ampliar foto: Dony e amigos com vestes de coroinha diante de um mural"><img src="fotos/g08-p.jpg" width="640" height="853" alt="Dony e amigos com vestes de coroinha diante de um mural" loading="lazy"></button></figure>
+      <figure class="pola"><button class="ph" data-i="8" aria-label="Ampliar foto: Dony de jaqueta preta em frente a uma fachada com jardim"><img src="fotos/g09-p.jpg" width="640" height="853" alt="Dony de jaqueta preta em frente a uma fachada com jardim" loading="lazy"></button></figure>
+      <figure class="pola"><button class="ph" data-i="9" aria-label="Ampliar foto: Dony e uma colega estendendo as canecas da turma"><img src="fotos/g10-p.jpg" width="640" height="960" alt="Dony e uma colega estendendo as canecas da turma" loading="lazy"></button><figcaption>um brinde</figcaption></figure>
+      <figure class="pola"><button class="ph" data-i="10" aria-label="Ampliar foto: Dony e um amigo na passarela com a basílica ao fundo"><img src="fotos/g11-p.jpg" width="640" height="853" alt="Dony e um amigo na passarela com a basílica ao fundo" loading="lazy"></button><figcaption>Aparecida</figcaption></figure>
+      <figure class="pola"><button class="ph" data-i="11" aria-label="Ampliar foto: Dony de jaleco no laboratório de Nutrição, diante de uma mesa com pratos e frutas"><img src="fotos/g12-p.jpg" width="640" height="960" alt="Dony de jaleco no laboratório de Nutrição, diante de uma mesa com pratos e frutas" loading="lazy"></button><figcaption>a prática</figcaption></figure>
+      <figure class="pola more"><button class="ph" data-i="12" aria-label="Ampliar foto: Dony com três pessoas em frente ao slide do trabalho de conclusão"><img src="fotos/g13-p.jpg" width="640" height="853" alt="Dony com três pessoas em frente ao slide do trabalho de conclusão" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="13" aria-label="Ampliar foto: Dony de batina com as mãos juntas, sorrindo, ao ar livre"><img src="fotos/g14-p.jpg" width="637" height="960" alt="Dony de batina com as mãos juntas, sorrindo, ao ar livre" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="14" aria-label="Ampliar foto: Selfie de Dony com amigos na faculdade"><img src="fotos/g15-p.jpg" width="640" height="854" alt="Selfie de Dony com amigos na faculdade" loading="lazy"></button><figcaption>com os amigos</figcaption></figure>
+      <figure class="pola more"><button class="ph" data-i="15" aria-label="Ampliar foto: Dony de jaqueta preta encostado numa parede de tijolos"><img src="fotos/g16-p.jpg" width="640" height="853" alt="Dony de jaqueta preta encostado numa parede de tijolos" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="16" aria-label="Ampliar foto: Dony de terno com três amigos"><img src="fotos/g17-p.jpg" width="640" height="480" alt="Dony de terno com três amigos" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="17" aria-label="Ampliar foto: Dony sério de braços cruzados com a camiseta da turma"><img src="fotos/g18-p.jpg" width="640" height="427" alt="Dony sério de braços cruzados com a camiseta da turma" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="18" aria-label="Ampliar foto: Dony e um amigo em frente a uma igreja"><img src="fotos/g19-p.jpg" width="640" height="854" alt="Dony e um amigo em frente a uma igreja" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="19" aria-label="Ampliar foto: Selfie de Dony e amigos com vestes de coroinha"><img src="fotos/g20-p.jpg" width="640" height="854" alt="Selfie de Dony e amigos com vestes de coroinha" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="20" aria-label="Ampliar foto: Dony estendendo a caneca da turma"><img src="fotos/g21-p.jpg" width="640" height="427" alt="Dony estendendo a caneca da turma" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="21" aria-label="Ampliar foto: Selfie de Dony com dois amigos diante de uma parede de tijolos"><img src="fotos/g22-p.jpg" width="640" height="854" alt="Selfie de Dony com dois amigos diante de uma parede de tijolos" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="22" aria-label="Ampliar foto: Dony e um amigo de terno e boina"><img src="fotos/g23-p.jpg" width="640" height="853" alt="Dony e um amigo de terno e boina" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="23" aria-label="Ampliar foto: Dony de terno preto e gravata"><img src="fotos/g24-p.jpg" width="640" height="960" alt="Dony de terno preto e gravata" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="24" aria-label="Ampliar foto: Dony de perfil, de braços cruzados"><img src="fotos/g25-p.jpg" width="640" height="960" alt="Dony de perfil, de braços cruzados" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="25" aria-label="Ampliar foto: Dony com um grupo de amigos e um padre no altar de uma igreja"><img src="fotos/g26-p.jpg" width="640" height="853" alt="Dony com um grupo de amigos e um padre no altar de uma igreja" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="26" aria-label="Ampliar foto: Dony e uma colega com as canecas da turma"><img src="fotos/g27-p.jpg" width="640" height="427" alt="Dony e uma colega com as canecas da turma" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="27" aria-label="Ampliar foto: Dony e um amigo de braços cruzados no painel da turma"><img src="fotos/g28-p.jpg" width="640" height="427" alt="Dony e um amigo de braços cruzados no painel da turma" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="28" aria-label="Ampliar foto: Dony de jaqueta preta olhando para o lado"><img src="fotos/g29-p.jpg" width="640" height="853" alt="Dony de jaqueta preta olhando para o lado" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="29" aria-label="Ampliar foto: Dony abraçado a um amigo num parque, num dia de sol"><img src="fotos/g30-p.jpg" width="640" height="853" alt="Dony abraçado a um amigo num parque, num dia de sol" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="30" aria-label="Ampliar foto: Dony com um grupo de amigos de terno"><img src="fotos/g31-p.jpg" width="640" height="480" alt="Dony com um grupo de amigos de terno" loading="lazy"></button></figure>
+      <figure class="pola more"><button class="ph" data-i="31" aria-label="Ampliar foto: Dony estendendo a caneca da turma"><img src="fotos/g32-p.jpg" width="325" height="960" alt="Dony estendendo a caneca da turma" loading="lazy"></button></figure>
     </div>
+    <div class="morebtn"><button id="moreBtn" type="button">Ver todas as fotos (32)</button></div>
     <p class="quote reveal">Sua presença vai tornar este dia ainda mais especial.<span class="foil">Dony</span></p>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <p class="cnt" id="lbCnt"></p>
+  <button class="x" id="lbX" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="pv" id="lbP" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="nx" id="lbN" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<script type="application/json" id="galData">[{"src": "fotos/g01.jpg", "cap": "", "alt": "Dony sorrindo, de jaleco branco"}, {"src": "fotos/g02.jpg", "cap": "entre lavandas", "alt": "Dony de camisa branca num campo de lavandas"}, {"src": "fotos/g03.jpg", "cap": "o dia do TCC", "alt": "Dony ao lado do slide da apresentação do seu trabalho de conclusão de curso"}, {"src": "fotos/g04.jpg", "cap": "turma de Nutrição", "alt": "Dony estendendo a caneca da turma de Nutrição"}, {"src": "fotos/g05.jpg", "cap": "no laboratório", "alt": "Dony e uma colega de jaleco numa aula prática de laboratório"}, {"src": "fotos/g06.jpg", "cap": "mão na massa", "alt": "Dony segurando um bolo recém-saído do forno, com uma colega"}, {"src": "fotos/g07.jpg", "cap": "", "alt": "Dony sorrindo de braços cruzados com a camiseta da turma"}, {"src": "fotos/g08.jpg", "cap": "", "alt": "Dony e amigos com vestes de coroinha diante de um mural"}, {"src": "fotos/g09.jpg", "cap": "", "alt": "Dony de jaqueta preta em frente a uma fachada com jardim"}, {"src": "fotos/g10.jpg", "cap": "um brinde", "alt": "Dony e uma colega estendendo as canecas da turma"}, {"src": "fotos/g11.jpg", "cap": "Aparecida", "alt": "Dony e um amigo na passarela com a basílica ao fundo"}, {"src": "fotos/g12.jpg", "cap": "a prática", "alt": "Dony de jaleco no laboratório de Nutrição, diante de uma mesa com pratos e frutas"}, {"src": "fotos/g13.jpg", "cap": "", "alt": "Dony com três pessoas em frente ao slide do trabalho de conclusão"}, {"src": "fotos/g14.jpg", "cap": "", "alt": "Dony de batina com as mãos juntas, sorrindo, ao ar livre"}, {"src": "fotos/g15.jpg", "cap": "com os amigos", "alt": "Selfie de Dony com amigos na faculdade"}, {"src": "fotos/g16.jpg", "cap": "", "alt": "Dony de jaqueta preta encostado numa parede de tijolos"}, {"src": "fotos/g17.jpg", "cap": "", "alt": "Dony de terno com três amigos"}, {"src": "fotos/g18.jpg", "cap": "", "alt": "Dony sério de braços cruzados com a camiseta da turma"}, {"src": "fotos/g19.jpg", "cap": "", "alt": "Dony e um amigo em frente a uma igreja"}, {"src": "fotos/g20.jpg", "cap": "", "alt": "Selfie de Dony e amigos com vestes de coroinha"}, {"src": "fotos/g21.jpg", "cap": "", "alt": "Dony estendendo a caneca da turma"}, {"src": "fotos/g22.jpg", "cap": "", "alt": "Selfie de Dony com dois amigos diante de uma parede de tijolos"}, {"src": "fotos/g23.jpg", "cap": "", "alt": "Dony e um amigo de terno e boina"}, {"src": "fotos/g24.jpg", "cap": "", "alt": "Dony de terno preto e gravata"}, {"src": "fotos/g25.jpg", "cap": "", "alt": "Dony de perfil, de braços cruzados"}, {"src": "fotos/g26.jpg", "cap": "", "alt": "Dony com um grupo de amigos e um padre no altar de uma igreja"}, {"src": "fotos/g27.jpg", "cap": "", "alt": "Dony e uma colega com as canecas da turma"}, {"src": "fotos/g28.jpg", "cap": "", "alt": "Dony e um amigo de braços cruzados no painel da turma"}, {"src": "fotos/g29.jpg", "cap": "", "alt": "Dony de jaqueta preta olhando para o lado"}, {"src": "fotos/g30.jpg", "cap": "", "alt": "Dony abraçado a um amigo num parque, num dia de sol"}, {"src": "fotos/g31.jpg", "cap": "", "alt": "Dony com um grupo de amigos de terno"}, {"src": "fotos/g32.jpg", "cap": "", "alt": "Dony estendendo a caneca da turma"}]</script>
+
+
+<style>
+.faq{max-width:760px;margin:46px auto 0;display:grid;gap:14px}
+.faq details{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;transition:background .3s}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px;padding:16px 26px;font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.4vw,26px);font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;border-radius:22px}
+.faq .pm{flex:none;position:relative;width:34px;height:34px;border-radius:50%;background:var(--sage)}
+.faq .pm::before,.faq .pm::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:1.6px;margin:-.8px 0 0 -6.5px;background:var(--gold-ink);transition:transform .4s ease}
+.faq .pm::after{transform:rotate(90deg)}.faq details[open] .pm::after{transform:rotate(0)}
+.faq .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}.faq .ans>div{overflow:hidden}
+.faq details.op .ans{grid-template-rows:1fr}
+.faq .ans p{margin:0;padding:0 26px 22px;color:var(--muted)}
+</style>
+<section class="band" style="padding-top:0" aria-labelledby="faqTitle">
+  <div class="wrap reveal">
+    <span class="eyebrow">dúvidas</span>
+    <h2 class="sec-title" id="faqTitle">Perguntas frequentes</h2>
+    <div class="faq" id="faq">
+      <details><summary>A colação tem algum custo?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><div><p>Não. A entrada é gratuita.</p></div></div></details>
+      <details><summary>Qual o valor do baile?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><div><p>R$ 20,00 por pessoa.</p></div></div></details>
+      <details><summary>Preciso participar dos dois momentos?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><div><p>Não, a participação no baile é opcional.</p></div></div></details>
+      <details><summary>O baile terá open bar ou open food?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><div><p>Não. O baile não inclui open bar nem open food.</p></div></div></details>
+      <details><summary>Posso levar acompanhantes?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><div><p>Somente as pessoas indicadas no convite individual.</p></div></div></details>
+    </div>
   </div>
 </section>
 
@@ -264,6 +391,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #e8d29f;outline-offset:3p
 .rcard small{display:block;margin-top:14px;color:#b9b39f;font-size:14px}
 .end{text-align:center;margin-top:80px;color:#b9b39f}
 .mono{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f2dea8,#b98f48 55%,#8a6a30);font-family:'Pinyon Script',cursive;font-size:48px;color:#5b4318;box-shadow:0 10px 20px -8px rgba(0,0,0,.6)}
+.thanks{max-width:620px;margin:110px auto 0;text-align:center}
+.thanks h2{font-size:clamp(40px,5vw,54px);color:#f3ecda;margin-top:2px}
+.thanks p{color:#d2cbb6;margin:16px 0 0}
+.thanks .sig{font-family:'Pinyon Script',cursive;font-size:56px;line-height:1.2;margin-top:18px}
+.thanks .lat{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,2.6vw,28px);color:#f3ecda;margin-top:30px;line-height:1.3}
+.thanks .tr{font-size:14px;color:#b9b39f;margin-top:6px}
+.thanks .amdg{font-family:'Cormorant Garamond',serif;font-size:22px;color:#e3cf9b;margin-top:22px;font-weight:600}
+.replay{margin-top:26px;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:rgba(255,255,255,.07);color:#e3cf9b;font:inherit;font-size:15px;cursor:pointer;transition:background .2s}
+.replay:hover{background:rgba(255,255,255,.14)}
 .end p{margin:0}.end .n{font-family:'Cormorant Garamond',serif;font-size:28px;color:#f3ecda;font-weight:600}
 </style>
 <section class="band rsvp" id="presenca" aria-labelledby="rsvpTitle">
@@ -277,23 +413,50 @@ a:focus-visible,button:focus-visible{outline:3px solid #e8d29f;outline-offset:3p
       <ol>
         <li>Seu nome completo</li>
         <li>Se vai à colação, ao baile ou aos dois</li>
-        <li>Se vai levar acompanhante e o nome dele(a)</li>
+        <li>Quem do seu convite vai junto (somente as pessoas indicadas nele)</li>
       </ol>
-      <a class="cta" id="rsvpBtn" href="#presenca" aria-disabled="true">Confirmação em breve</a>
-      <small id="rsvpNote">O link para confirmar será liberado em breve.</small>
+      <a class="cta" id="rsvpBtn" href="https://forms.gle/QWBkPxPtYQuGJzW86" target="_blank" rel="noopener">Confirmar presença</a>
+      <small id="rsvpNote">O formulário abre numa nova aba.</small>
     </div>
+  </div>
+  <div class="thanks reveal">
+    <div class="orn" aria-hidden="true"><svg viewBox="0 0 120 160"><use href="#sprig"/></svg></div>
+    <span class="eyebrow" style="color:#e3cf9b">de coração</span>
+    <h2>Minha gratidão</h2>
+    <p>A Deus, minha eterna gratidão por ter me sustentado e conduzido até aqui.</p>
+    <p>Nos vemos na minha formatura!</p>
+    <p class="sig foil">Dony</p>
+    <p class="lat">Non nobis, Domine, non nobis, sed nomini tuo da gloriam.</p>
+    <p class="tr">Tudo para a maior glória de Deus.</p>
+    <p class="amdg">Ad Majorem Dei Gloriam</p>
   </div>
   <footer class="end">
     <div class="mono" aria-hidden="true">D</div>
     <p class="n">Dony · Nutrição</p>
     <p>3 de abril de 2027 · União da Vitória – PR</p>
+    <button class="replay" id="replay" type="button">Rever a abertura ✦</button>
   </footer>
 </section>
+
+<style>
+.music{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:rgba(15,39,28,.55);backdrop-filter:blur(8px);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(201,169,107,.35);opacity:0;transform:scale(.8);transition:opacity .6s ease,transform .5s cubic-bezier(.2,.7,.2,1),background .3s}
+.ready .music{opacity:.7;transform:none}
+.ready .music:hover,.ready .music:focus-visible{opacity:1;background:rgba(24,64,43,.85)}
+.music::before{content:"";position:absolute;inset:-4px;border-radius:50%}
+.music:focus-visible{outline:2px solid #e8d29f;outline-offset:3px}
+.bars{display:flex;align-items:flex-end;gap:2px;width:14px;height:13px}
+.bars i{flex:1;border-radius:1px;background:#e3cf9b;height:25%;transition:height .4s}
+.music.on .bars i{animation:eq .9s ease-in-out infinite alternate}
+.music.on .bars i:nth-child(2){animation-delay:-.3s;animation-duration:.7s}.music.on .bars i:nth-child(3){animation-delay:-.6s;animation-duration:1.1s}.music.on .bars i:nth-child(4){animation-delay:-.15s;animation-duration:.8s}
+.music .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<audio id="bgm" src="musica.mp3" loop preload="none"></audio>
+<button class="music" id="musicBtn" type="button" title="Ligar/desligar música" aria-pressed="false" aria-label="Ligar música"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl" id="musicLbl">Ligar música</span></button>
 
 <script>
 {
   // Cole aqui o link do Google Forms de confirmação:
-  const FORM_URL = 'https://forms.gle/zu6VHSWJyrVoPsf88';
+  const FORM_URL = 'https://forms.gle/QWBkPxPtYQuGJzW86';
   const $ = id => document.getElementById(id);
 
   const btn = $('rsvpBtn');
@@ -336,17 +499,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #e8d29f;outline-offset:3p
   });
 
   // parallax suave ao rolar
-  const pw = document.querySelector('.pwrap'), polas = document.querySelectorAll('.pola');
+  const pw = document.querySelector('.pwrap');
   let ticking = false;
   const onScroll = () => {
     if (ticking) return; ticking = true;
     requestAnimationFrame(() => {
       const y = scrollY;
       if (pw) pw.style.setProperty('--p', (y * 0.12).toFixed(1));
-      polas.forEach((p, i) => {
-        const r = p.getBoundingClientRect(), c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-        p.style.translate = `0 ${(c * (i % 2 ? -26 : 26)).toFixed(1)}px`;
-      });
       ticking = false;
     });
   };
@@ -362,7 +521,122 @@ a:focus-visible,button:focus-visible{outline:3px solid #e8d29f;outline-offset:3p
     }
     box.innerHTML = html;
   };
-  sprinkle($('dust'), 26); sprinkle($('dust2'), 16);
+  sprinkle($('dust'), 26); sprinkle($('dust2'), 16); sprinkle($('dust3'), 18);
+
+  // galeria: ver mais + foto ampliada
+  const wall = $('wall'), moreBtn = $('moreBtn');
+  moreBtn.addEventListener('click', () => { wall.classList.add('all'); moreBtn.parentElement.remove(); });
+  let photos = [];
+  try { photos = JSON.parse($('galData').textContent); } catch (e) {}
+  const lb = $('lb'), lbImg = $('lbImg');
+  let cur = 0, lastFocus = null;
+  const show = i => {
+    cur = (i + photos.length) % photos.length;
+    const p = photos[cur];
+    lbImg.classList.remove('ok');
+    const pre = new Image();
+    pre.onload = () => { lbImg.src = p.src; lbImg.alt = p.alt; requestAnimationFrame(() => lbImg.classList.add('ok')); };
+    pre.src = p.src;
+    $('lbCap').textContent = p.cap || '';
+    $('lbCnt').textContent = (cur + 1) + ' de ' + photos.length;
+  };
+  const openLb = i => { lastFocus = document.activeElement; show(i); lb.classList.add('on'); document.body.style.overflow = 'hidden'; $('lbX').focus(); };
+  const closeLb = () => { lb.classList.remove('on'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
+  wall.addEventListener('click', e => { const b = e.target.closest('.ph'); if (b) openLb(+b.dataset.i); });
+  $('lbX').addEventListener('click', closeLb);
+  $('lbP').addEventListener('click', () => show(cur - 1));
+  $('lbN').addEventListener('click', () => show(cur + 1));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') closeLb(); });
+  lb.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowLeft') show(cur - 1);
+    else if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  let tx = null;
+  lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); tx = null; });
+
+  // música de fundo
+  const bgm = $('bgm'), mBtn = $('musicBtn');
+  let musicWanted = true, fadeT = null;
+  try { musicWanted = localStorage.getItem('dony-music') !== 'off'; } catch (e) {}
+  const setBtn = on => {
+    mBtn.classList.toggle('on', on); mBtn.setAttribute('aria-pressed', on);
+    const t = on ? 'Desligar música' : 'Ligar música';
+    mBtn.setAttribute('aria-label', t); $('musicLbl').textContent = on ? 'Música ligada' : 'Ligar música';
+  };
+  const fadeTo = (v, ms, done) => {
+    clearInterval(fadeT);
+    const from = bgm.volume, t0 = performance.now();
+    fadeT = setInterval(() => {
+      const p = Math.min(1, (performance.now() - t0) / ms);
+      bgm.volume = Math.max(0, Math.min(1, from + (v - from) * p));
+      if (p >= 1) { clearInterval(fadeT); if (done) done(); }
+    }, 40);
+  };
+  const playMusic = () => {
+    bgm.volume = 0;
+    const p = bgm.play();
+    if (p && p.then) p.then(() => { setBtn(true); fadeTo(.45, 3000); }).catch(() => setBtn(false));
+    else { setBtn(true); fadeTo(.45, 3000); }
+  };
+  const stopMusic = () => { setBtn(false); fadeTo(0, 700, () => bgm.pause()); };
+  mBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (bgm.paused || !mBtn.classList.contains('on')) { musicWanted = true; playMusic(); }
+    else { musicWanted = false; stopMusic(); }
+    try { localStorage.setItem('dony-music', musicWanted ? 'on' : 'off'); } catch (err) {}
+  });
+  env.addEventListener('click', () => { if (musicWanted && bgm.paused) playMusic(); });
+  const firstTouch = () => { if (musicWanted && bgm.paused && intro.classList.contains('gone')) playMusic(); };
+  addEventListener('pointerdown', firstTouch, { once: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { if (!bgm.paused) { bgm.pause(); bgm.dataset.resume = '1'; } }
+    else if (bgm.dataset.resume) { delete bgm.dataset.resume; bgm.play().catch(() => setBtn(false)); }
+  });
+
+  // rolagem animada para os links internos
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  let glideId = 0;
+  const glide = (y, done) => {
+    const from = scrollY, dist = y - from, dur = Math.min(1700, Math.max(800, Math.abs(dist) * .55)), t0 = performance.now(), id = ++glideId;
+    const step = now => {
+      if (id !== glideId) return;
+      const p = Math.min(1, (now - t0) / dur);
+      scrollTo(0, from + dist * ease(p));
+      if (p < 1) requestAnimationFrame(step); else if (done) done();
+    };
+    requestAnimationFrame(step);
+  };
+  ['wheel', 'touchstart'].forEach(ev => addEventListener(ev, () => { glideId++; }, { passive: true }));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const el = document.getElementById(a.getAttribute('href').slice(1));
+    if (!el) return;
+    e.preventDefault();
+    el.classList.remove('arrive');
+    glide(el.getBoundingClientRect().top + scrollY - 10, () => {
+      void el.offsetWidth; el.classList.add('arrive');
+      setTimeout(() => el.classList.remove('arrive'), 1400);
+    });
+  });
+
+  // FAQ com abertura suave
+  document.querySelectorAll('#faq details').forEach(d => {
+    d.querySelector('summary').addEventListener('click', e => {
+      e.preventDefault();
+      if (d.open) { d.classList.remove('op'); setTimeout(() => { d.open = false; }, 420); }
+      else { d.open = true; requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('op'))); }
+    });
+  });
+
+  // rever abertura
+  $('replay').addEventListener('click', () => {
+    env.classList.remove('open'); intro.classList.remove('opened', 'leaving', 'gone');
+    busy = false; env.focus({ preventScroll: true });
+    setTimeout(() => { scrollTo(0, 0); root.classList.remove('ready'); }, 1200);
+  });
 
   const target = new Date('2027-04-03T17:00:00-03:00').getTime();
   const pad = n => String(n).padStart(2, '0');
